@@ -2,6 +2,6 @@ channels:
   - conda-forge
   - nodefaults
 dependencies:
-  - r-base=4.4.3 # queries the Ensembl archive's BioMart service directly
+  - r-base=4.4.3 # reads the saved Ensembl 106 BioMart table
   - r-dplyr=1.2.1
   - r-readr=2.2.0

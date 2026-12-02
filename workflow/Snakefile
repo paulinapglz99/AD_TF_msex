@@ -238,17 +238,17 @@ rule prepare_counts:
         "scripts/02_preprocessing/prepare_counts.R"
 
 
-# GC content and length of every gene, from a fixed Ensembl archive (BioMart).
-# Needs internet only when it runs (once).
+# GC content and length of every gene, from a fixed Ensembl archive (Ensembl
+# 106 BioMart table saved in workflow/resources/, no internet needed).
 rule gene_annotation:
+    input:
+        biomart=config["annotation"]["biomart"],
     output:
         config["annotation"]["file"],
     log:
         "logs/gene_annotation.log",
     conda:
         "envs/annotation.yaml"
-    params:
-        host=config["annotation"]["ensembl_host"],
     script:
         "scripts/02_preprocessing/gene_annotation.R"
 

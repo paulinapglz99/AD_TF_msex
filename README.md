@@ -91,7 +91,8 @@ Qué contiene cada archivo de la tabla de Estado (`<C>_<R>` = `<cohorte>_<regió
 - `rawcounts_<C>_<R>.rds` y `rawmetadata_<C>_<R>.tsv`: conteos y metadata de las muestras AD/CT de la región,
   una por individuo.
 - `resources/annotation/ensembl106_genes.tsv`: % de GC y longitud de cada gen, de un *archive* fijo de
-  Ensembl (106, abril 2022).
+  Ensembl (106, abril 2022). Sale de la tabla de BioMart guardada en el repositorio
+  (`workflow/resources/ensembl106_biomart.tsv.gz`), así que no depende de los servidores de Ensembl.
 - `gcFactors_<C>_<R>.rds`: corrección de longitud y luego de GC con EDASeq (dentro de cada muestra,
   *full quantile*) y de tamaño de librería (cuartil superior), guardada como factores de normalización
   que usan `sample_qc`, `deseq2` y `network_qc`. `gcBias_<C>_<R>.tsv`: diagnóstico de NOISeq (R² del sesgo

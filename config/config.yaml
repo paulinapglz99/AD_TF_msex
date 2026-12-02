@@ -24,9 +24,10 @@ min_batch_size: 5
 # Gene annotation for the GC and length correction (rules gene_annotation,
 # gc_normalize): GC content and length of every gene from a FIXED Ensembl archive.
 # Ensembl 106 (Apr 2022) is the oldest archive still online, the closest to the
-# GENCODE version of Sage's counts.
+# GENCODE version of Sage's counts. Its BioMart table is saved in the repository
+# (biomart), so the workflow does not depend on the Ensembl servers.
 annotation:
-  ensembl_host: https://apr2022.archive.ensembl.org
+  biomart: workflow/resources/ensembl106_biomart.tsv.gz
   file: resources/annotation/ensembl106_genes.tsv
 
 # Outlier samples (rule sample_qc), removed from both branches (DE and networks).
