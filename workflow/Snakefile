@@ -141,25 +141,22 @@ def of_contrast(pattern, name):
     return pattern.replace("{contrast}", config["figures"][name])
 
 
+# Every step of the pipeline (00-06): the figures of each step pull in every
+# file they need. The networks (ARACNe-AP) take days.
 rule all:
     default_target: True
     input:
-        collect(
-            "resources/{category}/{filename}",
-            zip,
-            category=FILES["category"],
-            filename=FILES["filename"],
-        ),
-        "results/plots/supplementary/metadata_panel.pdf",
-        "results/plots/supplementary/pca_pre_panel.pdf",
-        per_region(DEGSUMMARY),
-        per_region(GSEA, contrast=CONTRASTS),
-        "results/plots/main/degs_ad_by_sex.pdf",
+        "results/plots/supplementary/metadata_panel.pdf",  # 01
+        "results/plots/supplementary/pca_pre_panel.pdf",  # 02
+        "results/plots/main/degs_ad_by_sex.pdf",  # 03
         "results/plots/supplementary/de_panel.pdf",
         "results/plots/supplementary/pathways_by_sex.pdf",
-        "results/plots/supplementary/pca_post_panel.pdf",
+        "results/plots/supplementary/pca_post_panel.pdf",  # 04
         "results/plots/supplementary/sample_qc_panel.pdf",
-        per_region(MATRIX, group=GROUPS),
+        "results/plots/supplementary/network_topology_panel.pdf",  # 05
+        "results/plots/supplementary/community_enrichment_panel.pdf",
+        "results/plots/main/networks_ad_by_sex.pdf",  # 06
+        "results/plots/supplementary/networks_panel.pdf",
 
 
 # ---- 00. Download count matrices and metadata from Synapse ------------------

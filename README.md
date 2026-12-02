@@ -168,22 +168,14 @@ conda activate ad-tf-msex-smk
 export SYNAPSE_AUTH_TOKEN=<tu token>
 
 # 3. Entornos conda de todas las reglas, sin correr nada (opcional)
-snakemake --conda-create-envs-only --cores 1 all results/plots/main/networks_ad_by_sex.pdf
+snakemake --conda-create-envs-only --cores 1 all
 ```
 
-`snakemake all` corre todo hasta las matrices de entrada de ARACNe-AP (pasos 00–04, sin las redes). Las redes,
-su análisis y sus figuras se piden aparte, porque ARACNe-AP tarda días:
+`snakemake all` (o solo `snakemake`) corre todos los pasos, 00–06, con las redes, su análisis y sus figuras.
+ARACNe-AP tarda días:
 
 ```bash
-# Hasta antes de las redes
 snakemake all --workflow-profile workflow/profiles/server
-
-# Todo, con las redes y sus figuras
-snakemake --workflow-profile workflow/profiles/server all \
-  results/plots/main/networks_ad_by_sex.pdf \
-  results/plots/supplementary/networks_panel.pdf \
-  results/plots/supplementary/network_topology_panel.pdf \
-  results/plots/supplementary/community_enrichment_panel.pdf
 ```
 
 Agrega `-n` para ver qué se va a correr sin ejecutar nada. Perfiles (`workflow/profiles/`):
